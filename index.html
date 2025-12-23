@@ -1,0 +1,717 @@
+<!DOCTYPE html>
+<html lang="fa">
+<head>
+  <meta charset="UTF-8">
+  <title>pixel room </title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <script src="https://cdn.lordicon.com/lordicon.js"></script>
+<link rel="stylesheet" href="script.js">
+  <link rel="stylesheet" href="index.css">
+  <style>
+    canvas {
+      position: fixed;
+      top: 0;
+      left: 0;
+      z-index: -1;
+      width: 100vw;
+      height: 100vh;
+    }
+    * {
+      box-sizing: border-box;
+    }
+    body, html {
+      margin: 0;
+      overflow-x: hidden;
+ width: 100%;     
+      font-family: 'Poppins', sans-serif;
+      height: 100%;
+    }
+    canvas {
+      position: fixed;
+      top: 0;
+      left: 0;
+      z-index: -100;
+    }
+    header {
+      position: fixed;
+      top: 0;
+      width: 100%;
+      
+      
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 0.7rem 2rem;
+      z-index: 100;
+      flex-wrap: wrap;
+    }
+    .logo {
+      color: #c8c8ff;
+      font-size: 2rem;
+      font-weight: bold;
+      text-shadow: 0 0 10px #aaa;
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+    }
+
+
+
+
+    .orbit-container{
+  position: relative;
+  width: 100%;
+  height: 600px; /* همان ارتفاع سه کارت قبلی */
+  perspective: 2000px;
+}
+
+/* کارت سمت چپ با رنگ های Saturn و موقعیت اصلاح شده */
+.left-card-saturn{
+    position: absolute;
+    top: 55%;        /* در وسط ارتفاع container */
+    left: 5%;        /* کمی از لبه container فاصله دارد */
+    transform: translateY(-50%);
+    width: 410px;
+    padding: 30px;
+    border-radius: 20px;
+  
+   
+    color: #f0f0f0;
+    font-family: 'Poppins', 'Arial', sans-serif;
+    text-align: left;
+    overflow: hidden;
+    border: 1px solid rgba(255,255,255,0.15);
+    opacity: 0;
+    animation: fadeInSlide 1s ease forwards;
+    animation-delay: 0.3s;
+}
+
+/* Fade-in نرم */
+@keyframes fadeInSlide{
+    0%{opacity:0; transform: translateY(50px);}
+    100%{opacity:1; transform: translateY(-50%);}
+}
+
+.left-card-saturn h2{
+    font-size:1.7rem;
+    margin-bottom:15px;
+    font-weight: 600;
+    color: #c8c8ff;
+    text-shadow: 0 0 10px rgba(200,200,255,0.3);
+}
+
+.left-card-saturn p{
+    font-size:1rem;
+    line-height:1.6;
+    margin-bottom:12px;
+    color: #e0e0ff;
+}
+
+/* دکمه‌ها */
+.card-buttons{
+    display:flex;
+    gap:10px;
+    margin-top:15px;
+}
+
+.btn{
+    display:inline-block;
+    padding:10px 22px;
+    color:#f0f0ff;
+    text-decoration:none;
+    font-weight:bold;
+    border:2px solid #f0f0ff;
+    border-radius:12px;
+    transition:0.3s;
+}
+.btn:hover{
+    background:#f0f0ff;
+    color:#1a1a1a;
+    box-shadow:0 0 15px rgba(240,240,255,0.4);
+}
+
+@media(max-width:780px){
+    .left-card-saturn{
+        position: relative; /* حذف absolute */
+        top: 50%;
+        left: auto;
+        transform: none;   /* حذف translate */
+        margin: 20px auto; /* وسط صفحه */
+        width: 90%;        /* عرض مناسب موبایل */
+        padding: 20px;     /* padding کمتر */
+    }
+}
+
+
+
+
+
+
+
+.right-text-saturn {
+  position:absolute;
+  top: auto;
+  right: 12%;
+  transform: translateY(-50%);
+  max-width: 45%;
+  color: #f5f5f5;
+  font-family: 'Helvetica Neue', 'Arial', sans-serif;
+  line-height: 1.6;
+  letter-spacing: 0.5px;
+  z-index: 2;
+  padding: 20px;
+  border-radius: 20px;
+
+  
+}
+
+/* هایلایت Saturn-style */
+.right-text-saturn .highlight {
+  color: #f0e130; /* طلایی ملایم */
+  text-shadow: 0 0 8px #f0e130, 0 0 15px rgba(255,255,200,0.5);
+  font-weight: 600;
+}
+
+/* انیمیشن‌ها */
+@keyframes slideFromTop { 0% {opacity:0; transform:translateY(-50px);} 100% {opacity:1; transform:translateY(0);} }
+@keyframes slideFromLeft { 0% {opacity:0; transform:translateX(-50px);} 100% {opacity:1; transform:translateX(0);} }
+@keyframes slideFromRight { 0% {opacity:0; transform:translateX(50px);} 100% {opacity:1; transform:translateX(0);} }
+@keyframes slideFromBottom { 0% {opacity:0; transform:translateY(50px);} 100% {opacity:1; transform:translateY(0);} }
+
+.animate-from-top { animation: slideFromTop 1s ease forwards; }
+.animate-from-left { animation: slideFromLeft 1s ease 0.3s forwards; opacity:0; }
+.animate-from-right { animation: slideFromRight 1s ease 0.6s forwards; opacity:0; }
+.animate-from-bottom { animation: slideFromBottom 1s ease 0.9s forwards; opacity:0; }
+
+/* واکنش‌گرا */
+@media (max-width: 780px) {
+  .right-text-saturn {
+    position: relative;
+    top: auto ;
+    right: auto;
+    left: 15%;
+
+    transform: none;
+    max-width: 70%;
+    margin-top: 30px;
+    padding: 15px;
+    background: rgba(10,10,20,0.5);
+  }
+  .right-text-saturn h2 { font-size: 1.6rem; line-height: 1.3; }
+  .right-text-saturn p { font-size: 1rem; line-height: 1.5; }
+}
+
+
+.place{
+  position: relative;
+  top: -45%;
+}
+@media (max-width: 780px){
+.place{
+position: relative;
+top: -10%;
+}
+
+
+}
+
+
+
+
+    .new-saturn{
+    position: relative;
+    width: 80%;
+    max-width: 800px;
+    margin: 50px auto;
+    padding: 35px 30px;
+    border-radius: 30px;
+    background: rgba(40,40,40,0.25);
+    backdrop-filter: blur(15px);
+    border: 1px solid rgba(255,255,255,0.15);
+    box-shadow: 0 0 50px rgba(255,255,255,0.1), 0 15px 60px rgba(0,0,0,0.5);
+    text-align: center;
+    color: #f0f0f0;
+    font-family: 'Helvetica Neue', sans-serif;
+    overflow: hidden;
+}
+
+.new-saturn h2{
+    font-size: 2rem;
+    margin-bottom: 20px;
+    text-shadow:0 0 12px rgba(255,255,255,0.3);
+}
+
+.new-saturn p{
+    font-size: 1rem;
+    line-height: 1.6;
+    margin-bottom: 20px;
+}
+
+/* متن‌ها */
+.highlight{ color:#e0e0e0; font-weight:bold; text-shadow:0 0 8px #fff; }
+.underline{ text-decoration: underline; text-shadow:0 0 3px #aaa; }
+.bold{ font-weight:bold; color:#ffffff; text-shadow:0 0 4px #fff;}
+.italic-highlight{ font-style:italic; color:#f0f0f0; text-shadow:0 0 4px #aaa; }
+.tagged{ background: rgba(255,255,255,0.1); padding:3px 6px; border-radius:5px; }
+
+/* دکمه */
+.btn{
+    display:inline-block;
+    margin-top:25px;
+    padding:14px 35px;
+    color:#f0f0f0;
+    text-decoration:none;
+    font-weight:bold;
+    border:2px solid #f0f0f0;
+    border-radius:20px;
+    transition: 0.3s;
+    box-shadow: 0 0 15px rgba(255,255,255,0.2);
+}
+.btn:hover{
+    background:#f0f0f0;
+    color:#0a0a0a;
+    box-shadow:0 0 35px rgba(255,255,255,0.4);
+}
+
+.btn{
+    display:inline-block;
+    margin-top:25px;
+    padding:14px 35px;
+    color:#f0f0f0;
+    text-decoration:none;
+    font-weight:bold;
+    border:2px solid #f0f0f0;
+    border-radius:20px;
+    transition: 0.3s;
+    box-shadow: 0 0 15px rgba(255,255,255,0.2);
+}
+
+
+/* خطوط Saturn متحرک با CSS animation */
+.saturn-lines{
+    position:absolute;
+    top:50%;
+    left:50%;
+    width: 150%;
+    height: 3px;
+    border-top:2px solid rgba(255,255,255,0.15);
+    border-radius:50%;
+    transform: translate(-50%, -50%) rotateX(60deg);
+    z-index:0;
+    pointer-events:none;
+    animation: rotateSaturn 15s linear infinite;
+}
+
+/* Glow شاخ */
+.saturn-glow{
+    position:absolute;
+    top:50%;
+    left:50%;
+    width: 120%;
+    height: 120%;
+    background: radial-gradient(circle, rgba(255,255,255,0.06) 0%, transparent 70%);
+    border-radius:50%;
+    transform: translate(-50%, -50%);
+    z-index:0;
+    pointer-events:none;
+}
+
+/* انیمیشن چرخش خط Saturn */
+@keyframes rotateSaturn{
+    from { transform: translate(-50%, -50%) rotateX(60deg) rotateZ(0deg);}
+    to { transform: translate(-50%, -50%) rotateX(60deg) rotateZ(360deg);}
+}
+
+@media(max-width:780px){
+    .new-saturn{ width: 90%; padding:30px; }
+    .new-saturn h2{ font-size:1.7rem; }
+    .new-saturn p{ font-size:0.95rem; }
+    .saturn-lines{ width:200%; }
+}
+
+
+
+  </style>
+</head>
+<body>
+
+
+<!-- HTML -->
+<div class="video-background">
+  <video autoplay muted loop playsinline>
+    <source src="img/saturn-rings-of-eternity.1920x1080.mp4" type="video/mp4" />
+  </video>
+</div>
+
+
+
+
+
+
+  
+  <canvas id="bg"></canvas>
+
+
+  
+
+  <div class="orbit-container">
+    <div class="left-card-saturn">
+      <h2>AI-Powered Design for Your Brand</h2>
+      <p>We create modern brands, websites, and digital content that grow your business quickly and professionally.</p>
+      <p>Fast, consistent, high-quality results powered by AI.</p>
+      <div class="card-buttons">
+        <a href="lumino-X1works.html" class="btn">See Our Work</a>
+      
+        <a href="" class="btn">Get Started Today</a>
+      </div>
+    </div>
+  </div>
+  
+  
+<div class="place">
+  <div class="right-text-saturn">
+    <h2 class="animate-from-top" >Website Design & <span class="highlight">UX/UI Optimization</span></h2>
+    <p class="animate-from-left">
+      We create <span class="highlight">modern, responsive websites</span> optimized for <span class="highlight">speed, usability, and visual appeal</span>.
+    </p>
+    <p class="animate-from-right">
+      Our designs provide an <span class="highlight">intuitive user experience (UX)</span> and <span class="highlight">engaging interfaces (UI)</span> that attract visitors and convert them into loyal customers.
+    </p>
+    <p class="animate-from-bottom">
+      Perfect for businesses seeking a <span class="highlight">professional online presence</span> that works seamlessly across all devices.
+
+      <a href="ui.html" class="btn">click here if u need this Service</a>
+    </p>
+  </div>
+</div>
+
+
+
+  <div class="new-saturn">
+    <div class="saturn-lines"></div>
+    <div class="saturn-glow"></div>
+  
+    <h2>
+      <span class="highlight">AI-Powered</span> E-commerce 
+      <span class="underline">Product Design & Mockups</span>
+    </h2>
+  
+    <p>
+      Leverage <span class="bold">cutting-edge AI tools</span> to create 
+      <span class="important">professional, realistic product designs</span> and mockups
+      for your e-commerce store. Generate <span class="tagged">multiple design variations</span> instantly.
+    </p>
+  
+    <p>
+      Save time, reduce costs, and present <span class="italic-highlight">visually compelling products</span> 
+      that captivate your audience and drive sales.
+    </p>
+  
+    <a href="#services" class="btn">Learn More</a>
+  </div>
+
+
+
+
+
+
+  
+
+
+
+<!-- ===== Super Premium Highlighted Card - Saturn Inspired ===== -->
+<section style="padding:80px 20px; display:flex; justify-content:center; align-items:center; ">
+
+  <div style="
+      position: relative;
+      width: 100%;
+      max-width: 950px;
+      padding: 60px 40px;
+      border-radius: 35px;
+      
+      backdrop-filter: blur(18px);
+      border: 1px solid rgba(200,200,200,0.2);
+      box-shadow: 0 0 50px rgba(180,180,180,0.3), 0 20px 60px rgba(0,0,0,0.5);
+      text-align: center;
+      color: #f0f0f0;
+      transform-style: preserve-3d;
+      overflow: visible;
+      transition: transform 0.6s ease, box-shadow 0.6s ease;
+    "
+    onmouseover="this.style.transform='translateY(-15px) rotateY(3deg)'; this.style.boxShadow='0 0 80px rgba(255,255,255,0.35), 0 25px 70px rgba(0,0,0,0.6)';"
+    onmouseout="this.style.transform='translateY(0) rotateY(0)'; this.style.boxShadow='0 0 50px rgba(180,180,180,0.3), 0 20px 60px rgba(0,0,0,0.5)';">
+
+    <!-- Saturn Ring Line Design -->
+    <div style="
+        position:absolute;
+        top:50%;
+        left:50%;
+        width: 100%;
+        height: 20px;
+        border-top: 2px solid rgba(255,255,255,0.15);
+        border-radius: 50%;
+        transform: translate(-50%, -50%) rotateX(60deg);
+        z-index:0;
+        pointer-events:none;
+      "></div>
+
+    <h2 style="font-size:2.5rem; font-family:'Helvetica Neue', sans-serif; font-weight:900; color:#e0e0e0; margin-bottom:30px; text-shadow:0 0 15px rgba(255,255,255,0.25), 0 0 25px rgba(255,255,255,0.15);">
+      Brand Identity Automation powered by AI
+    </h2>
+
+    <p style="font-size:1.1rem; line-height:1.7; margin-bottom:30px; font-family:'Helvetica Neue', sans-serif;">
+      Empower your <span style="font-weight:bold; color:#cccccc;">brand</span> with intelligent automation and AI-driven design solutions. 
+      Instantly generate <span style="color:#f0f0f0; font-weight:bold;">visual assets, logos, and brand guidelines</span> that resonate with global audiences.
+    </p>
+
+    <p style="font-size:1rem; line-height:1.6; margin-bottom:40px;">
+      Reduce costs, save time, and maintain <span style="color:#cccccc; font-style:italic;">premium consistency</span> across all platforms while showcasing your brand in a modern, futuristic style.
+    </p>
+
+    <a href="#services" style="
+        display:inline-block;
+        padding:15px 35px;
+        font-weight:900;
+        font-family:'Helvetica Neue', sans-serif;
+        color:#e0e0e0;
+        text-decoration:none;
+        border:2px solid #e0e0e0;
+        border-radius:25px;
+        box-shadow:0 0 25px rgba(255,255,255,0.2);
+        transition:0.3s;
+      "
+      onmouseover="this.style.background='#e0e0e0'; this.style.color='#0a0a0a'; this.style.boxShadow='0 0 35px rgba(255,255,255,0.4)';"
+      onmouseout="this.style.background='transparent'; this.style.color='#e0e0e0'; this.style.boxShadow='0 0 25px rgba(255,255,255,0.2)';">
+      Learn More
+    </a>
+
+  </div>
+
+</section>
+
+<style>
+@media (max-width: 1024px){
+  section div{
+    padding:50px 30px !important;
+  }
+  section div h2{
+    font-size:2rem !important;
+  }
+  section div p{
+    font-size:1rem !important;
+  }
+}
+
+@media (max-width: 780px){
+  section div{
+    padding:40px 20px !important;
+  }
+  section div h2{
+    font-size:1.7rem !important;
+  }
+  section div p{
+    font-size:0.95rem !important;
+  }
+}
+
+@media (max-width: 480px){
+  section div{
+    padding:30px 15px !important;
+  }
+  section div h2{
+    font-size:1.5rem !important;
+  }
+  section div p{
+    font-size:0.85rem !important;
+  }
+}
+</style>
+
+
+
+
+
+<!-- ===== Portfolio / Showcase Section ===== -->
+<section class="home-portfolio" style="padding:50px 20px; ">
+  <h2 style="text-align:center; color: lightcyan; margin-bottom:40px; text-shadow: 0 0 10px #44291A;">Our Featured Works</h2>
+
+  <div class="portfolio-cards" style="display:flex; flex-wrap:wrap; justify-content:center; gap:30px;">
+    
+    <!-- Card 1 -->
+    <div class="portfolio-card" style="background: rgba(255,255,255,0.05); backdrop-filter:blur(12px); border: 1px solid #B0A89F; border-radius:20px; width:300px; padding:20px; color:white; text-align:center; transform-style:preserve-3d; transition: transform 0.3s ease, box-shadow 0.3s ease;">
+      <h3 style="margin-bottom:15px; color: darkkhaki;">E-commerce AI Mockups</h3>
+      <p style="font-size:14px; line-height:1.5;">Professional product mockups generated instantly with AI for online stores.</p>
+      <a href="#services" style="color: #A15C48; font-weight:bold; text-decoration:none; display:inline-block; margin-top:15px;">View Project</a>
+    </div>
+
+    <!-- Card 2 -->
+    <div class="portfolio-card" style="background: rgba(255,255,255,0.05); backdrop-filter:blur(12px); border: 1px solid #B0A89F; border-radius:20px; width:300px; padding:20px; color:white; text-align:center; transform-style:preserve-3d; transition: transform 0.3s ease, box-shadow 0.3s ease;">
+      <h3 style="margin-bottom:15px; color: beige;">3D Galaxy-Themed Web Design</h3>
+      <p style="font-size:14px; line-height:1.5;">Interactive 3D web experiences with galaxy visuals and smooth animations.</p>
+      <a href="#services" style="color: bisque; font-weight:bold; text-decoration:none; display:inline-block; margin-top:15px;">View Project</a>
+    </div>
+
+    <!-- Card 3 -->
+    <div class="portfolio-card" style="background: rgba(255,255,255,0.05); backdrop-filter:blur(12px); border: 1px solid #B0A89F; border-radius:20px; width:300px; padding:20px; color:white; text-align:center; transform-style:preserve-3d; transition: transform 0.3s ease, box-shadow 0.3s ease;">
+      <h3 style="margin-bottom:15px; color: darksalmon;">Branding & Visual Identity</h3>
+      <p style="font-size:14px; line-height:1.5;">Unique branding solutions including logos, color palettes, and visual guidelines.</p>
+      <a href="#services" style="color:gainsboro; font-weight:bold; text-decoration:none; display:inline-block; margin-top:15px;">View Project</a>
+    </div>
+
+  </div>
+</section>
+
+<style>
+/* ===== Portfolio Card Hover Effect ===== */
+.portfolio-card:hover {
+  transform: translateY(-10px) rotateY(3deg);
+  box-shadow: 0 10px 25px whitesmoke;
+}
+@media (max-width: 780px) {
+  .portfolio-cards {
+    flex-direction: column;
+    align-items: center;
+  }
+}
+</style>
+
+
+
+
+
+
+
+
+  <header>
+    <div class="logo">
+      <lord-icon
+        src="https://cdn.lordicon.com/lzgqzxrq.json"
+        trigger="loop"
+        colors="primary:#00ffff,secondary:#ffffff">
+      </lord-icon>
+      lumino Art
+    </div>
+    <nav>
+      <a href="index.html">
+        <lord-icon src="https://cdn.lordicon.com/hjbsbdhw.json" trigger="loop" colors="primary:#ffffff,secondary:#00ffff"></lord-icon> Home
+      </a>
+      <a href="ser.html">
+        <lord-icon src="https://cdn.lordicon.com/qhviklyi.json" trigger="loop" colors="primary:#ffffff,secondary:#00ffff"></lord-icon> Services
+      </a>
+      <a href="about.HTML">
+        <lord-icon src="https://cdn.lordicon.com/eszyyflr.json" trigger="loop" colors="primary:#ffffff,secondary:#00ffff"></lord-icon> About Us
+      </a>
+     
+    </nav>
+  </header>
+
+  <script>
+    const scene = new THREE.Scene();
+    const camera = new THREE.PerspectiveCamera(75, window.innerWidth/window.innerHeight, 0.1, 5000);
+    const renderer = new THREE.WebGLRenderer({ antialias: true });
+    renderer.setSize(window.innerWidth, window.innerHeight);
+    document.getElementById('bg').replaceWith(renderer.domElement);
+    renderer.domElement.id = 'bg';
+
+    scene.add(new THREE.AmbientLight(0xffffff, 0.5));
+    const pointLight = new THREE.PointLight(0xffffff, 1.5);
+    pointLight.position.set(0, 0, 0);
+    scene.add(pointLight);
+
+    const starsGeometry = new THREE.BufferGeometry();
+    const starVertices = [];
+    const starColors = [];
+
+    for (let i = 0; i < 60000; i++) {
+      const radius = Math.random() * 2000 + 500;
+      const angle = Math.random() * Math.PI * 2;
+      const branch = (i % 5) * (Math.PI * 2) / 5;
+      const spinAngle = angle + branch;
+      const x = Math.cos(spinAngle) * radius + (Math.random() - 0.5) * 100;
+      const y = (Math.random() - 0.5) * 300;
+      const z = Math.sin(spinAngle) * radius + (Math.random() - 0.5) * 100;
+      starVertices.push(x, y, z);
+      const color = new THREE.Color();
+      color.setHSL(0.6 + Math.random() * 0.4, 1, Math.random() * 0.5 + 0.5);
+      starColors.push(color.r, color.g, color.b);
+    }
+
+    starsGeometry.setAttribute('position', new THREE.Float32BufferAttribute(starVertices, 3));
+    starsGeometry.setAttribute('color', new THREE.Float32BufferAttribute(starColors, 3));
+    const starsMaterial = new THREE.PointsMaterial({ size: 0.7, vertexColors: true });
+    const stars = new THREE.Points(starsGeometry, starsMaterial);
+    scene.add(stars);
+
+    const core = new THREE.Mesh(
+      new THREE.SphereGeometry(50, 64, 64),
+      new THREE.MeshBasicMaterial({ color: 0xffffff, emissive: 0xffffcc, emissiveIntensity: 2 })
+    );
+    core.position.set(0, 0, -1000);
+    scene.add(core);
+
+    const sun = new THREE.Mesh(
+      new THREE.SphereGeometry(40, 64, 64),
+      new THREE.MeshBasicMaterial({ color: 0xFFFF00, emissive: 0xFFFF00, emissiveIntensity: 2 })
+    );d
+    sun.position.set(0, 0, -300);
+    scene.add(sun);
+
+    const earthTexture = new THREE.TextureLoader().load('https://raw.githubusercontent.com/mrdoob/three.js/master/examples/textures/planets/earth_atmos_2048.jpg');
+    const earth = new THREE.Mesh(
+      new THREE.SphereGeometry(15, 64, 64),
+      new THREE.MeshPhongMaterial({ map: earthTexture })
+    );
+    earth.userData = { radius: 100, speed: 0.01, angle: 0 };
+    scene.add(earth);
+
+    const saturn = new THREE.Mesh(
+      new THREE.SphereGeometry(25, 64, 64),
+      new THREE.MeshPhongMaterial({ color: 0xffcc99 })
+    );
+    saturn.userData = { radius: 200, speed: 0.005, angle: Math.random() * Math.PI * 2 };
+    scene.add(saturn);
+
+    const ringGeometry = new THREE.RingGeometry(30, 40, 64);
+    const ringMaterial = new THREE.MeshBasicMaterial({ color: 0xaaaaaa, side: THREE.DoubleSide });
+    const ring = new THREE.Mesh(ringGeometry, ringMaterial);
+    ring.rotation.x = Math.PI / 2;
+    scene.add(ring);
+
+    const uranus = new THREE.Mesh(
+      new THREE.SphereGeometry(20, 64, 64),
+      new THREE.MeshPhongMaterial({ color: 0x66ccff })
+    );
+    uranus.userData = { radius: 300, speed: 0.003, angle: Math.random() * Math.PI * 2 };
+    scene.add(uranus);
+
+    camera.position.z = 150;
+
+    document.addEventListener('mousemove', (e) => {
+      const x = (e.clientX / window.innerWidth) * 2 - 1;
+      const y = -(e.clientY / window.innerHeight) * 2 + 1;
+      camera.rotation.y = x * 0.2;
+      camera.rotation.x = y * 0.2;
+    });
+
+    function animate() {
+      requestAnimationFrame(animate);
+      stars.rotation.y += 0.0002;
+      [earth, saturn, uranus].forEach(planet => {
+        planet.userData.angle += planet.userData.speed;
+        planet.position.x = sun.position.x + Math.cos(planet.userData.angle) * planet.userData.radius;
+        planet.position.z = sun.position.z + Math.sin(planet.userData.angle) * planet.userData.radius;
+      });
+      ring.position.copy(saturn.position);
+      ring.rotation.z += 0.001;
+      renderer.render(scene, camera);
+    }
+    animate();
+
+    window.addEventListener('resize', () => {
+      camera.aspect = window.innerWidth / window.innerHeight;
+      camera.updateProjectionMatrix();
+      renderer.setSize(window.innerWidth, window.innerHeight);
+    });
+  </script>
+</body>
+</html>
